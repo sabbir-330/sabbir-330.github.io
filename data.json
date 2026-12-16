@@ -142,6 +142,13 @@
     "subtitle": "Real milestones from my actual work. Newest first.",
     "items": [
       {
+        "date": "2026-12-16",
+        "badge": "Launched",
+        "title": "MindCare is live",
+        "text": "Our team web app for student mental wellness is finished and online. I built the Node.js back end, database and Electron desktop app.",
+        "meta": "SE-235 Desktop & Web Programming · Team Phantom"
+      },
+      {
         "date": "2026-11-19",
         "badge": "Certified",
         "title": "Introduction to Linux (LFS101)",
@@ -509,9 +516,33 @@
       "All",
       "Frontend",
       "JavaScript",
+      "Backend",
       "Design"
     ],
     "items": [
+      {
+        "title": "MindCare: Mental Wellness Platform",
+        "categories": [
+          "Frontend",
+          "JavaScript",
+          "Backend"
+        ],
+        "featured": true,
+        "kind": "Team Project · SE-235 Desktop & Web Programming",
+        "text": "Web and desktop app for students: mood tracker, MindMate AI chat, counselor booking and admin panel. I built the back end: REST API, login with email codes and MongoDB storage.",
+        "tech": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Node.js",
+          "Electron.js"
+        ],
+        "image": "assets/projects/mindcare.webp",
+        "repo": "sabbir-330/MindCare.",
+        "github": "https://github.com/sabbir-330/MindCare.",
+        "demo": "https://sabbir-330.tailbc185c.ts.net",
+        "caseStudy": null
+      },
       {
         "title": "Parking Slot Management",
         "categories": [
@@ -847,6 +878,7 @@
         "label": "GitHub",
         "q": "github"
       }
-    ]
+    ],
+    "aiUrl": "https://sabbir-330.tailbc185c.ts.net/api/portfolio-chat"
   }
 }

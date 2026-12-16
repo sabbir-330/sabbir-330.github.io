@@ -42,6 +42,8 @@ function renderNav(items) {
       const box = a.parentElement;
       const open = box.classList.toggle("open");
       a.setAttribute("aria-expanded", open);
+      const sec = document.querySelector(a.getAttribute("href"));
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
     });
   });
   document.addEventListener("click", (e) => {
@@ -183,7 +185,25 @@ function initChat(c) {
     });
     return best ? best.answer : c.fallback;
   };
-  const ask = (q, shown) => { add(shown || q, "me"); setTimeout(() => add(answerFor(q), "bot"), 280); };
+  const history = [];
+  const ask = (q, shown) => {
+    add(shown || q, "me");
+    const local = answerFor(q);
+    if (!c.aiUrl) { setTimeout(() => add(local, "bot"), 280); return; }
+    const wait = document.createElement("div");
+    wait.className = "msg bot"; wait.textContent = "Typing...";
+    $("chatBody").appendChild(wait); $("chatBody").scrollTop = $("chatBody").scrollHeight;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    fetch(c.aiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, history }), signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => r.answer || Promise.reject())
+      .catch(() => local)
+      .then((text) => {
+        clearTimeout(timer); wait.remove(); add(text, "bot");
+        history.push({ q, a: text }); if (history.length > 6) history.shift();
+      });
+  };
   const topics = $("chatTopics");
   if (topics && c.topics) {
     topics.innerHTML = c.topics.map((t) => `<button type="button" data-q="${esc(t.q)}">${esc(t.label)}</button>`).join("");
