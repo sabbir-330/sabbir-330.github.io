@@ -659,7 +659,7 @@ function renderFooter(d) {
       ${email ? `<li><i class="fas fa-envelope"></i> ${esc(email)}</li>` : ""}
       ${d.contact.phone ? `<li><i class="fas fa-phone"></i> ${esc(d.contact.phone)}</li>` : ""}
       <li><i class="fas fa-location-dot"></i> ${esc(d.meta.location)}</li></ul></div>`;
-  $("footerBottom").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(name)} · Layout inspired by Toukir’s portfolio</span><span>Last updated ${esc(fmtDate(d.meta.lastUpdated))} · v${esc(d.meta.version)}</span>`;
+  $("footerBottom").innerHTML = `<span>© ${new Date().getFullYear()} ${esc(name)}</span><span>Last updated ${esc(fmtDate(d.meta.lastUpdated))} · v${esc(d.meta.version)}</span>`;
 }
 
 /* ---------- SCROLL SPY ---------- */
