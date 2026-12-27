@@ -135,7 +135,7 @@
     "overallCgpa": "3.50",
     "currentTrimester": 6,
     "totalTrimesters": 12,
-    "expectedGraduation": "Jan 2029"
+    "expectedGraduation": "31 Dec 2028"
   },
   "news": {
     "title": "Latest Updates",
@@ -427,7 +427,7 @@
           "logo": "fa-graduation-cap",
           "name": "Daffodil International University",
           "degree": "B.Sc. in Software Engineering",
-          "when": "Expected graduation: Jan 2029",
+          "when": "Expected graduation: 31 Dec 2028",
           "where": "Bangladesh"
         }
       ],
